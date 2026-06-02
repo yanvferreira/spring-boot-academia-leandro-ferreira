@@ -6,7 +6,7 @@ CREATE TABLE alunos(
     telefone VARCHAR(30),
     celular VARCHAR(30),
     email VARCHAR(150),
-    observação TEXT,
+    observacao TEXT,
     endereco VARCHAR(150),
     numero VARCHAR(20),
     complemento VARCHAR(100),
