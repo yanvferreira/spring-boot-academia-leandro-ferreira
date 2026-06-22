@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoResponse;
 import dev.yan.ferreira.spring_boot_mastersys.service.AlunoService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/alunos")
@@ -29,7 +30,7 @@ public class AlunoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AlunoResponse cadastrar(@RequestBody AlunoRequest alunoRequest) {
+    public AlunoResponse cadastrar(@RequestBody @Valid AlunoRequest alunoRequest) {
         return alunoService.cadastrar(alunoRequest);
     }
 
@@ -44,7 +45,7 @@ public class AlunoController {
     }
 
     @PutMapping("/{id}")
-    public AlunoResponse atualizar(@PathVariable Long id, @RequestBody AlunoRequest alunoRequest) {
+    public AlunoResponse atualizar(@PathVariable Long id, @RequestBody @Valid AlunoRequest alunoRequest) {
         return alunoService.atualizar(id, alunoRequest);
     }
 

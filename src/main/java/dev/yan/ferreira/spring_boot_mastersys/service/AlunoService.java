@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import dev.yan.ferreira.spring_boot_mastersys.domain.Aluno;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoResponse;
+import dev.yan.ferreira.spring_boot_mastersys.exception.RegraNegocioException;
 import dev.yan.ferreira.spring_boot_mastersys.repository.AlunoRepository;
 
 @Service
@@ -20,7 +21,7 @@ public class AlunoService {
 
     public AlunoResponse cadastrar(AlunoRequest alunoRequest) {
         if (alunoRequest.email() != null && alunoRepository.existsByEmail(alunoRequest.email())) {
-            throw new RuntimeException("Já existe um aluno com este email");
+            throw new RegraNegocioException("Já existe um aluno com este email");
         }
 
         Aluno aluno = alunoRequest.toEntity();
@@ -34,14 +35,14 @@ public class AlunoService {
 
     public AlunoResponse buscarPorId(Long id) {
         Aluno aluno = alunoRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+            .orElseThrow(() -> new RegraNegocioException("Aluno não encontrado"));
 
         return AlunoResponse.fromEntity(aluno);
     }
 
     public AlunoResponse atualizar(Long id, AlunoRequest alunoRequest) {
         Aluno aluno = alunoRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+            .orElseThrow(() -> new RegraNegocioException("Aluno não encontrado"));
 
         alunoRequest.preencher(aluno);
         Aluno alunoAtualizado = alunoRepository.save(aluno);
@@ -50,7 +51,7 @@ public class AlunoService {
 
     public void excluir(Long id) {
         Aluno aluno = alunoRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+            .orElseThrow(() -> new RegraNegocioException("Aluno não encontrado"));
 
         alunoRepository.delete(aluno);
     }
