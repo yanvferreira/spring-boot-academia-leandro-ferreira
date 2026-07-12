@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoFiltroRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoResponse;
 import dev.yan.ferreira.spring_boot_mastersys.service.AlunoService;
@@ -35,8 +36,8 @@ public class AlunoController {
     }
 
     @GetMapping
-    public Page<AlunoResponse> listar(Pageable pageable) {
-        return alunoService.listar(pageable);
+    public Page<AlunoResponse> listar(AlunoFiltroRequest filtro, Pageable pageable) {
+        return alunoService.listar(filtro, pageable);
     }
 
     @GetMapping("/{id}")

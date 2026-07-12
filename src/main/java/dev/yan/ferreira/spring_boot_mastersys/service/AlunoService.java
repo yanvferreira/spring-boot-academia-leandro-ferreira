@@ -5,10 +5,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import dev.yan.ferreira.spring_boot_mastersys.domain.Aluno;
+import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoFiltroRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoRequest;
 import dev.yan.ferreira.spring_boot_mastersys.dto.AlunoResponse;
 import dev.yan.ferreira.spring_boot_mastersys.exception.RegraNegocioException;
 import dev.yan.ferreira.spring_boot_mastersys.repository.AlunoRepository;
+import dev.yan.ferreira.spring_boot_mastersys.specification.AlunoSpecification;
 
 @Service
 public class AlunoService {
@@ -29,8 +31,8 @@ public class AlunoService {
         return AlunoResponse.fromEntity(alunoSalvo);
     }
 
-    public Page<AlunoResponse> listar(Pageable pageable) {
-        return alunoRepository.findAll(pageable).map(AlunoResponse::fromEntity);
+    public Page<AlunoResponse> listar(AlunoFiltroRequest filtro, Pageable pageable) {
+        return alunoRepository.findAll(AlunoSpecification.comFiltros(filtro), pageable).map(AlunoResponse::fromEntity);
     }
 
     public AlunoResponse buscarPorId(Long id) {
